@@ -2,15 +2,15 @@ import openai
 import gradio as gr
 from config import OPENAI_API_KEY
 
-# Set the API key from the configuration file
-openai.api_key = OPENAI_API_KEY
+# Create an API client using the key from the configuration file
+client = openai.OpenAI(api_key=OPENAI_API_KEY)
 
 def chatbot_response(input_role,input_text):
-    response = openai.ChatCompletion.create(
-        model="gpt-3.5-turbo",
+    response = client.chat.completions.create(
+        model="gpt-5.4-mini",
         messages = [{"role": "system", "content": "I'd like to talk to a " + input_role + " bot."},{"role": "user", "content": input_text}],
 
-        max_tokens=50  # You can adjust this for longer responses
+        max_completion_tokens=50  # You can adjust this for longer responses
     )
     print(response)
     return response.choices[0].message.content
