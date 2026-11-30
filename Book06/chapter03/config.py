@@ -1,1 +1,3 @@
-OPENAI_API_KEY = ""  # Replace this with your API key
+import os
+
+OPENAI_API_KEY = os.environ["OPENAI_API_KEY"]
